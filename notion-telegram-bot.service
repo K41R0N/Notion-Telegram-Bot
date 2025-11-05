@@ -1,0 +1,20 @@
+[Unit]
+Description=Notion Telegram Bot - Daily Prompts and Reply Logging
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/notion-telegram-bot
+Environment="TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN"
+Environment="TELEGRAM_CHAT_ID=YOUR_CHAT_ID"
+Environment="NOTION_DATABASE_ID=2a2c5bd8799680ea90b8d73fd44a8246"
+Environment="NOTION_DATA_SOURCE_ID=collection://2a2c5bd8-7996-80fd-aa2f-000bb23ad902"
+ExecStart=/home/YOUR_USERNAME/notion-telegram-bot/venv/bin/python3 /home/YOUR_USERNAME/notion-telegram-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
